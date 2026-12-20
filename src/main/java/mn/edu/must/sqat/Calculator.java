@@ -42,4 +42,12 @@ public final class Calculator {
         }
         return a / b;
     }
+
+    /** a нь b-ийн хэдэн хувь болохыг буцаана; b == 0 үед 0. */
+    public double percentOf(int a, int b) {
+        if (b == 0) {
+            return 0;
+        }
+        return a * 100.0 / b;
+    }
 }

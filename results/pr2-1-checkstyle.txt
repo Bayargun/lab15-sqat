@@ -1,0 +1,36 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< mn.edu.must.sqat:lab15-review-ci >------------------
+[INFO] Building lab15-review-ci 1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (checkstyle-check) @ lab15-review-ci ---
+[INFO] Starting audit...
+[ERROR] /home/bayargun/lab15-review-ci/src/main/java/mn/edu/must/sqat/Calculator.java:46:19: Name 'Percent_Of' must match pattern '^[a-z][a-zA-Z0-9]*$'. [MethodName]
+[ERROR] /home/bayargun/lab15-review-ci/src/main/java/mn/edu/must/sqat/Calculator.java:47:9: 'if' construct must use '{}'s. [NeedBraces]
+[ERROR] /home/bayargun/lab15-review-ci/src/main/java/mn/edu/must/sqat/Calculator.java:48:17: '*' is not followed by whitespace. [WhitespaceAround]
+[ERROR] /home/bayargun/lab15-review-ci/src/main/java/mn/edu/must/sqat/Calculator.java:48:17: '*' is not preceded with whitespace. [WhitespaceAround]
+[ERROR] /home/bayargun/lab15-review-ci/src/main/java/mn/edu/must/sqat/Calculator.java:48:23: '/' is not followed by whitespace. [WhitespaceAround]
+[ERROR] /home/bayargun/lab15-review-ci/src/main/java/mn/edu/must/sqat/Calculator.java:48:23: '/' is not preceded with whitespace. [WhitespaceAround]
+Audit done.
+[INFO] There are 6 errors reported by Checkstyle 9.3 with checkstyle.xml ruleset.
+[ERROR] src/main/java/mn/edu/must/sqat/Calculator.java:[46,19] (naming) MethodName: Name 'Percent_Of' must match pattern '^[a-z][a-zA-Z0-9]*$'.
+[ERROR] src/main/java/mn/edu/must/sqat/Calculator.java:[47,9] (blocks) NeedBraces: 'if' construct must use '{}'s.
+[ERROR] src/main/java/mn/edu/must/sqat/Calculator.java:[48,17] (whitespace) WhitespaceAround: '*' is not followed by whitespace.
+[ERROR] src/main/java/mn/edu/must/sqat/Calculator.java:[48,17] (whitespace) WhitespaceAround: '*' is not preceded with whitespace.
+[ERROR] src/main/java/mn/edu/must/sqat/Calculator.java:[48,23] (whitespace) WhitespaceAround: '/' is not followed by whitespace.
+[ERROR] src/main/java/mn/edu/must/sqat/Calculator.java:[48,23] (whitespace) WhitespaceAround: '/' is not preceded with whitespace.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.941 s
+[INFO] Finished at: 2026-12-20T20:31:55+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:3.3.1:check (checkstyle-check) on project lab15-review-ci: You have 6 Checkstyle violations. -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
