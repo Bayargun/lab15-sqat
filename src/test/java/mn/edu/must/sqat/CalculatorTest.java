@@ -1,6 +1,7 @@
 package mn.edu.must.sqat;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -33,7 +34,57 @@ class CalculatorTest {
         assertEquals(-4, calc.subtract(3, 7));
     }
 
-    // TODO (PR #1): multiply, divide-ын тестүүд нэмэх
-    //   - divide(10, 2) == 5
-    //   - divide(x, 0) -> IllegalArgumentException (assertThrows)
+    @Test
+    @DisplayName("multiply: эерэг тоонууд")
+    void multiplyPositive() {
+        assertEquals(12, calc.multiply(3, 4));
+    }
+
+    @Test
+    @DisplayName("multiply: 0-ээр үржүүлэхэд 0")
+    void multiplyByZero() {
+        assertEquals(0, calc.multiply(7, 0));
+        assertEquals(0, calc.multiply(0, -7));
+    }
+
+    @Test
+    @DisplayName("multiply: сөрөг тоо")
+    void multiplyNegative() {
+        assertEquals(-12, calc.multiply(-3, 4));
+        assertEquals(12, calc.multiply(-3, -4));
+    }
+
+    @Test
+    @DisplayName("multiply: int-ийн мужаас хэтэрвэл ArithmeticException")
+    void multiplyOverflowThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.multiply(Integer.MAX_VALUE, 2));
+    }
+
+    @Test
+    @DisplayName("divide: үлдэгдэлгүй хуваалт")
+    void divideExact() {
+        assertEquals(5, calc.divide(10, 2));
+    }
+
+    @Test
+    @DisplayName("divide: үлдэгдэлтэй хуваалт 0 руу таслагдана")
+    void divideTruncatesTowardZero() {
+        assertEquals(3, calc.divide(7, 2));
+        assertEquals(-3, calc.divide(-7, 2));
+        assertEquals(-3, calc.divide(7, -2));
+    }
+
+    @Test
+    @DisplayName("divide: 0-д хуваах үед IllegalArgumentException")
+    void divideByZeroThrows() {
+        IllegalArgumentException e =
+                assertThrows(IllegalArgumentException.class, () -> calc.divide(10, 0));
+        assertEquals("0-д хуваах боломжгүй", e.getMessage());
+    }
+
+    @Test
+    @DisplayName("divide: Integer.MIN_VALUE / -1 үед ArithmeticException")
+    void divideMinValueByMinusOneThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.divide(Integer.MIN_VALUE, -1));
+    }
 }
