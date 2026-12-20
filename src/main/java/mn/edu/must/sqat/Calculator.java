@@ -42,4 +42,9 @@ public final class Calculator {
         }
         return a / b;
     }
+
+    public double Percent_Of(int a, int b) {
+        if (b == 0) return 0;
+        return a*100.0/b;
+    }
 }
